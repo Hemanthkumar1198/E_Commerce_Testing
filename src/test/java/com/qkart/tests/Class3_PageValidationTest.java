@@ -10,12 +10,6 @@ import org.testng.annotations.Test;
 
 import java.time.Duration;
 
-/**
- * Class 3:
- * Verify the placeholder in the Search textbox = 'Search for items/categories'
- * Verify the Title of the page = 'QKart'
- * Verify the URL contains 'https'
- */
 public class Class3_PageValidationTest extends BaseTest {
 
     @Test(description = "Search textbox placeholder is correct")

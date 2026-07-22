@@ -10,11 +10,6 @@ import org.testng.annotations.Test;
 
 import java.time.Duration;
 
-/**
- * Class 1:
- * Validate that all the necessary UI elements are present and clickable
- * (Login button, Register button, Search text box).
- */
 public class Class1_UIElementsTest extends BaseTest {
 
     @Test(description = "Login button is present and clickable")
@@ -46,7 +41,6 @@ public class Class1_UIElementsTest extends BaseTest {
         Assert.assertTrue(search.isDisplayed(), "Search box should be displayed");
         Assert.assertTrue(search.isEnabled(), "Search box should be enabled/clickable");
 
-        // Prove it is interactable.
         search.click();
         search.sendKeys("shoes");
         Assert.assertEquals(search.getAttribute("value"), "shoes",

@@ -16,17 +16,8 @@ import org.testng.annotations.Parameters;
 
 import java.time.Duration;
 
-/**
- * Base class for every test.
- *
- * - Reads the URL from config.properties.
- * - Creates the browser driver based on the 'browser' parameter that
- *   testng.xml passes in (this is what enables parallel browser testing).
- * - Uses a ThreadLocal WebDriver so parallel threads never share a driver.
- */
 public class BaseTest {
 
-    // ThreadLocal keeps one driver per thread -> safe for parallel execution.
     private static final ThreadLocal<WebDriver> DRIVER = new ThreadLocal<>();
 
     protected WebDriver getDriver() {
@@ -39,7 +30,6 @@ public class BaseTest {
 
         WebDriver driver = createDriver(browser);
 
-        // Implicit wait as required by Class 4.
         driver.manage().timeouts()
                 .implicitlyWait(Duration.ofSeconds(ConfigReader.getInt("implicit.wait")));
         driver.manage().timeouts()
@@ -48,7 +38,6 @@ public class BaseTest {
 
         DRIVER.set(driver);
 
-        // Open the application.
         driver.get(ConfigReader.get("url"));
     }
 

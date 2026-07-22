@@ -11,16 +11,10 @@ import org.testng.annotations.Test;
 import java.time.Duration;
 import java.util.List;
 
-/**
- * Class 2:
- * Verify the total number of images on the QKart Home page.
- * Verify the total number of links on the QKart Home page.
- */
 public class Class2_ImagesLinksTest extends BaseTest {
 
     @Test(description = "Count the total number of images on the home page")
     public void verifyTotalNumberOfImages() {
-        // Wait until at least one product image has rendered.
         new WebDriverWait(getDriver(), Duration.ofSeconds(20))
                 .until(ExpectedConditions.presenceOfElementLocated(By.tagName("img")));
 
