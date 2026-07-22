@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<!--
+  QKart automation suite.
+
+  Parallel browser testing:
+  Each <test> below runs in its OWN thread (parallel="tests") and passes a
+  different 'browser' parameter into BaseTest. So the whole suite executes
+  once on Chrome and once on Firefox at the same time.
+
+  To run a single browser only, delete/comment the test block you do not need.
+-->
+<suite name="QKart_Automation_Suite" parallel="tests" thread-count="2" verbose="1">
+
+    <!-- ================= CHROME RUN ================= -->
+    <test name="QKart_Chrome">
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="com.qkart.tests.Class1_UIElementsTest"/>
+            <class name="com.qkart.tests.Class2_ImagesLinksTest"/>
+            <class name="com.qkart.tests.Class3_PageValidationTest"/>
+            <class name="com.qkart.tests.Class4_LoginTest"/>
+            <class name="com.qkart.tests.Class5_BugAutomationTest"/>
+        </classes>
+    </test>
+
+    <!-- ================= FIREFOX RUN ================= -->
+    <test name="QKart_Firefox">
+        <parameter name="browser" value="firefox"/>
+        <classes>
+            <class name="com.qkart.tests.Class1_UIElementsTest"/>
+            <class name="com.qkart.tests.Class2_ImagesLinksTest"/>
+            <class name="com.qkart.tests.Class3_PageValidationTest"/>
+            <class name="com.qkart.tests.Class4_LoginTest"/>
+            <class name="com.qkart.tests.Class5_BugAutomationTest"/>
+        </classes>
+    </test>
+
+</suite>
